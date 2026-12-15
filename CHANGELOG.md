@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0-beta.5
+
+### Fixed
+- Updated the trading UI name override
+
+### Removed
+- Removed check to use .json.txt extension for 42.20
+    - The check is broken on 42.23, so removing it fixes mod errors.
+    It will still be present for versions before 42.23.
+
 ## 2.0.0-beta.4
 
 ### Added
