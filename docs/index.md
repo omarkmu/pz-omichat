@@ -15,7 +15,7 @@ The vast majority of the features in the mod can be configured or completely dis
 - Roleplay chat [buffs](./configuration/buffs.md)
 - Display of chat names in [menus](./configuration/format.md#menuname) (Trading, Medical Check)
 - `/card`, `/roll`, and `/flip` [commands](./configuration/commands.md)
-- Emote animation [shortcuts](./user-guide/emote-shortcuts.md) (.clap, .salute, .surrrender, etc.)
+- Emote animation [shortcuts](./user-guide/emote-shortcuts.md) (!clap, !salute, !surrrender, etc.)
 - Roleplay [languages](./configuration/language.md)
 - [Typing indicators](./configuration/typing-indicator.md)
 - Configurable chat [streams](./configuration/streams.md)
