@@ -17,15 +17,7 @@ local Configuration = utils.configuration {
             return
         end
 
-        local filename = string.format('omichat/configuration_%s.json', serverName)
-
-        -- 42.20.0 must use .json.txt
-        -- this code can be removed in 42.21, since a new version subfolder can be used
-        if utils.compareGameVersion(42, 20) == 0 then
-            return filename .. '.txt'
-        end
-
-        return filename
+        return string.format('omichat/configuration_%s.json', serverName)
     end)(),
 
     ---@param self ConfigurationHelper

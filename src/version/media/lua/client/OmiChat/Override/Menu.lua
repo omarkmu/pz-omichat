@@ -37,7 +37,11 @@ function ISHealthPanel.ReceiveMedicalCheckRequest(target, requester)
         return
     end
 
-    local modal = ISModalDialog:new(getCore():getScreenWidth() / 2 - 175,getCore():getScreenHeight() / 2 - 75, 350, 150, getText("ContextMenu_Medical_Check_Request", name), true, nil, ISHealthPanel.onAnswerMedicalCheckRequest)
+    local x = getCore():getScreenWidth() / 2 - 175
+    local y = getCore():getScreenHeight() / 2 - 75
+    local text = getText('ContextMenu_Medical_Check_Request', name)
+    local modal = ISModalDialog:new(x, y, 350, 150, text, true, nil, ISHealthPanel.onAnswerMedicalCheckRequest)
+
     modal:initialise()
     modal:addToUIManager()
     modal.target = target
@@ -217,7 +221,7 @@ function ISTradingUI.UpdateState(otherPlayer, player, state)
     end
 
     local historyMessage
-    if state == ISTradingUI.States.PlayerClosedWindow then
+    if state == TradingState.WindowWasClosed then
         if wasModalVisible then
             return
         end
@@ -225,9 +229,9 @@ function ISTradingUI.UpdateState(otherPlayer, player, state)
         if instance.otherPlayer == otherPlayer and instance.blockingMessage then
             instance.blockingMessage = getTextVanilla('IGUI_TradingUI_ClosedTrade', name)
         end
-    elseif state == ISTradingUI.States.SealOffer then
+    elseif state == TradingState.DealWasSealed then
         historyMessage = getTextVanilla('IGUI_TradingUI_OtherPlayerSealedOffer', name)
-    elseif state == ISTradingUI.States.UnSealOffer then
+    elseif state == TradingState.DealWasUnsealed then
         historyMessage = getTextVanilla('IGUI_TradingUI_OtherPlayerUnSealedOffer', name)
     end
 
